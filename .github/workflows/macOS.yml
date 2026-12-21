@@ -9,7 +9,11 @@ on:
 env:
   CARGO_TERM_COLOR: always
   SCCACHE_GHA_ENABLED: "on"
-  RUSTC_WRAPPER: "sccache"
+  KACHE_FALLBACK: "sccache"
+  RUSTC_WRAPPER: "kache"
+  CC: "kache cc"
+  CXX: "kache c++"
+  KACHE_LOG: "kache=error"
 
 jobs:
   macOS:
@@ -35,16 +39,13 @@ jobs:
         with:
           components: rust-src
 
-      - name: Rust Cache
-        uses: Swatinem/rust-cache@v2
+      - name: Kache cache
+        uses: kunobi-ninja/kache-action@v1
         with:
-          cache-all-crates: "true"
-          cache-workspace-crates: "true"
+          cache-c-cpp: true
 
       - name: Run sccache-cache
         uses: mozilla-actions/sccache-action@main
-        with:
-          version: "v0.18.0"
 
       - name: Checkout git_osx_installer
         uses: actions/checkout@v7
