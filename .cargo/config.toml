@@ -733,7 +733,6 @@ any-build-script-metadata = true
 avoid-dev-deps = true
 binary-dep-depinfo = true
 bindeps = true
-build-dir-new-layout = true
 checksum-freshness = true
 codegen-backend = true
 embed-metadata = false
